@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>SnapText</title>
+  <link rel="stylesheet" href="hud.css" />
+</head>
+<body>
+  <div class="hud" id="hud">
+    <header class="hud-header">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2.4 4.8h2.1M4.5 2.7v8.2a1.4 1.4 0 0 0 1.4 1.4h7.7M11.5 12.3v1.9"/>
+            <path d="M6.8 4.8h3.3a1.4 1.4 0 0 1 1.4 1.4v3.4"/>
+            <path d="M6.7 7.2h2.7M8.05 7.2v2.9"/>
+          </svg>
+        </div>
+        <span class="brand-title">SnapText</span>
+        <span class="meta-pill" id="metaPill">Analizando…</span>
+        <span class="meta-pill success" id="copiedPill" hidden>Copiado</span>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn active" id="pinBtn" title="Mantener siempre visible encima">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5.5 2.5h5l-.8 4 2.3 2.2v1.3H4V8.7l2.3-2.2-.8-4zM8 10v4"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="recaptureBtn" title="Nueva captura">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.5 2v9.5H14M2 4.5h9.5V14"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="settingsBtn" title="Preferencias">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8" cy="8" r="2.2"/>
+            <path d="M12.9 9.8a1.1 1.1 0 0 0 .2 1.2l.04.04a1.3 1.3 0 1 1-1.84 1.84l-.04-.04a1.1 1.1 0 0 0-1.2-.2 1.1 1.1 0 0 0-.66 1v.12a1.3 1.3 0 0 1-2.6 0v-.06a1.1 1.1 0 0 0-.72-1 1.1 1.1 0 0 0-1.2.2l-.04.04a1.3 1.3 0 1 1-1.84-1.84l.04-.04a1.1 1.1 0 0 0 .2-1.2 1.1 1.1 0 0 0-1-.66h-.12a1.3 1.3 0 0 1 0-2.6h.06a1.1 1.1 0 0 0 1-.72 1.1 1.1 0 0 0-.2-1.2l-.04-.04a1.3 1.3 0 1 1 1.84-1.84l.04.04a1.1 1.1 0 0 0 1.2.2h.05a1.1 1.1 0 0 0 .66-1v-.12a1.3 1.3 0 0 1 2.6 0v.06a1.1 1.1 0 0 0 .66 1 1.1 1.1 0 0 0 1.2-.2l.04-.04a1.3 1.3 0 1 1 1.84 1.84l-.04.04a1.1 1.1 0 0 0-.2 1.2v.05a1.1 1.1 0 0 0 1 .66h.12a1.3 1.3 0 0 1 0 2.6h-.06a1.1 1.1 0 0 0-1 .66z"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="closeBtn" title="Ocultar (Esc)">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="segmented" id="formatTabs" role="tablist">
+        <button type="button" class="seg-btn active" data-tab="markdown">Markdown</button>
+        <button type="button" class="seg-btn" data-tab="tsv">Excel</button>
+        <button type="button" class="seg-btn" data-tab="preview">Vista</button>
+        <button type="button" class="seg-btn" data-tab="csv">CSV</button>
+        <button type="button" class="seg-btn" data-tab="plain">Texto</button>
+      </div>
+      <button type="button" class="toggle-chip" id="appendBtn" title="Acumular capturas seguidas">+ Acumular</button>
+    </div>
+
+    <main class="hud-body">
+      <div class="skeleton" id="skeletonBox">
+        <div class="skeleton-row" style="width: 88%"></div>
+        <div class="skeleton-row" style="width: 72%"></div>
+        <div class="skeleton-row" style="width: 94%"></div>
+        <div class="skeleton-row" style="width: 60%"></div>
+        <p class="skeleton-caption">Reconociendo texto, celdas y formato Markdown localmente…</p>
+      </div>
+
+      <div class="error-box" id="errorBox" hidden></div>
+
+      <textarea id="resultTextarea" class="textarea" spellcheck="false" hidden></textarea>
+      <div id="resultPreview" class="preview" hidden></div>
+    </main>
+
+    <footer class="hud-footer">
+      <button type="button" class="btn btn-secondary" id="saveBtn" disabled>
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 2.5v8M5 7.5l3 3 3-3M3 13h10"/>
+        </svg>
+        Guardar
+      </button>
+      <button type="button" class="btn btn-primary" id="copyBtn" disabled>
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5.5" y="5.5" width="8" height="8" rx="1.8"/>
+          <path d="M3.5 10.5H3a1.5 1.5 0 0 1-1.5-1.5V3A1.5 1.5 0 0 1 3 1.5h6A1.5 1.5 0 0 1 10.5 3v.5"/>
+        </svg>
+        Copiar
+      </button>
+    </footer>
+  </div>
+
+  <script type="module" src="hud.js"></script>
+</body>
+</html>

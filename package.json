@@ -1,0 +1,53 @@
+{
+  "name": "snaptext-desktop",
+  "version": "1.0.0",
+  "description": "SnapText Desktop — Captura texto y tablas de Excel desde cualquier pantalla en Windows y conviértelo a Markdown localmente.",
+  "main": "src/main/main.js",
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "make-ico": "node scripts/make-ico.mjs",
+    "test:ocr": "node scripts/test-ocr-desktop.mjs",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "pngjs": "^7.0.0",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.snaptext.desktop",
+    "productName": "SnapText",
+    "asar": true,
+    "asarUnpack": [
+      "assets/**",
+      "node_modules/tesseract.js/**",
+      "node_modules/tesseract.js-core/**"
+    ],
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "SnapText.exe"
+    },
+    "directories": {
+      "output": "release"
+    }
+  }
+}

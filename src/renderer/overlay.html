@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>SnapText · Selección de pantalla</title>
+  <link rel="stylesheet" href="overlay.css" />
+</head>
+<body>
+  <img id="frozenScreen" alt="Pantalla congelada" draggable="false" />
+  <div class="dim-backdrop" id="dimBackdrop"></div>
+
+  <div class="hint-pill" id="hintPill">
+    <span class="dot"></span>
+    <span>Arrastra con clic izquierdo sobre el texto o tabla</span>
+    <span class="sep">·</span>
+    <kbd>Esc</kbd> cancelar
+  </div>
+
+  <div class="selection-box" id="selectionBox">
+    <div class="dims" id="dimsLabel">0 × 0</div>
+  </div>
+
+  <script type="module" src="overlay.js"></script>
+</body>
+</html>

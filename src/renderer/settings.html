@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>SnapText · Preferencias</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-squircle" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2.4 4.8h2.1M4.5 2.7v8.2a1.4 1.4 0 0 0 1.4 1.4h7.7M11.5 12.3v1.9"/>
+            <path d="M6.8 4.8h3.3a1.4 1.4 0 0 1 1.4 1.4v3.4"/>
+            <path d="M6.7 7.2h2.7M8.05 7.2v2.9"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">SnapText Desktop</div>
+          <div class="brand-version">Versión 1.0 · 100% Local</div>
+        </div>
+      </div>
+
+      <button type="button" class="sidebar-cta" id="captureNowBtn">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 2v9.5H14M2 4.5h9.5V14"/>
+        </svg>
+        Capturar pantalla
+      </button>
+
+      <nav class="nav">
+        <a href="#sec-hotkey" class="nav-item active" data-nav>Atajo global</a>
+        <a href="#sec-ocr" class="nav-item" data-nav>OCR y Markdown</a>
+        <a href="#sec-history" class="nav-item" data-nav>Historial</a>
+        <a href="#sec-appearance" class="nav-item" data-nav>Apariencia</a>
+      </nav>
+
+      <div class="save-indicator" id="saveIndicator">Activo en segundo plano (bandeja de Windows)</div>
+    </aside>
+
+    <main class="main">
+      <!-- Section 1: Global Hotkey & Behavior -->
+      <section class="section" id="sec-hotkey">
+        <h1>Atajo global</h1>
+        <p class="section-desc">Pulsa tu atajo desde cualquier programa de Windows (Excel, PDF, Word, juegos o navegador) para congelar la pantalla y extraer texto al instante.</p>
+
+        <div class="card">
+          <div class="row row-col">
+            <div class="row-info">
+              <div class="row-title">Tecla o combinación de activación</div>
+              <div class="row-hint">Funciona globalmente aunque SnapText esté minimizado en la bandeja junto al reloj.</div>
+            </div>
+            <div class="preset-grid" id="hotkeyPresets"></div>
+            <p class="inline-error" id="hotkeyError" hidden></p>
+          </div>
+
+          <div class="row">
+            <div class="row-info">
+              <div class="row-title">Extraer imagen del portapapeles</div>
+              <div class="row-hint">Si ya tienes un recorte copiado (Win + Shift + S), pulsa Ctrl + V aquí o usa el botón.</div>
+            </div>
+            <button type="button" class="action-btn" id="pasteClipboardBtn">Pegar recorte</button>
+          </div>
+
+          <div class="row">
+            <div class="row-info">
+              <div class="row-title">Iniciar SnapText automáticamente con Windows</div>
+              <div class="row-hint">Arranca en segundo plano al encender tu ordenador para tener el atajo siempre listo.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="startWithWindows" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="row">
+            <div class="row-info">
+              <div class="row-title">Copiar automáticamente al portapapeles</div>
+              <div class="row-hint">Al soltar el ratón, el resultado queda listo para pegar con Ctrl + V.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="autoCopy" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="row">
+            <div class="row-info">
+              <div class="row-title">Mostrar inspector flotante Quick Look</div>
+              <div class="row-hint">Abre la tarjeta flotante para editar, cambiar de formato o guardar archivo.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="showHud" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="row">
+            <div class="row-info">
+              <div class="row-title">Modo acumulación por defecto</div>
+              <div class="row-hint">Concatena varias capturas seguidas en un único bloque Markdown.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="appendMode" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: OCR & Markdown -->
+      <section class="section" id="sec-ocr">
+        <h1>OCR y Markdown</h1>
+        <p class="section-desc">Detección automática de cuadrículas de Excel/Sheets con conservación exacta de columnas y celdas vacías, 100% offline.</p>
+
+        <div class="card">
+          <div class="row">
+            <div class="row-info">
+              <div class="row-title">Idioma de reconocimiento</div>
+              <div class="row-hint">Ejecutado localmente sin enviar capturas a internet.</div>
+            </div>
+            <select id="ocrLanguage" class="select">
+              <option value="spa+eng">Español + Inglés (Recomendado)</option>
+              <option value="spa">Solo Español</option>
+              <option value="eng">Solo Inglés</option>
+            </select>
+          </div>
+
+          <div class="row">
+            <div class="row-info">
+              <div class="row-title">Recordar último formato elegido</div>
+              <div class="row-hint">Si está activado, las nuevas capturas se abrirán en la última pestaña elegida (Markdown, Excel, Vista, CSV o Texto). Si está desactivado, siempre empezará en Markdown.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="rememberLastFormat" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="row">
+            <div class="row-info">
+              <div class="row-title">Detección inteligente de tablas</div>
+              <div class="row-hint">Reconstruye filas, columnas y celdas vacías automáticamente.</div>
+            </div>
+            <select id="tableMode" class="select">
+              <option value="auto">Automática (Recomendado)</option>
+              <option value="always">Forzar siempre como tabla</option>
+              <option value="never">Solo texto / párrafos</option>
+            </select>
+          </div>
+
+          <div class="row">
+            <div class="row-info">
+              <div class="row-title">Usar primera fila como encabezado</div>
+              <div class="row-hint">Desactívalo si sueles copiar rangos parciales de Excel sin cabecera.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="firstRowAsHeader" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: History -->
+      <section class="section" id="sec-history">
+        <div class="section-head">
+          <div>
+            <h1>Historial reciente</h1>
+            <p class="section-desc">Tus últimas 25 extracciones guardadas localmente en este ordenador.</p>
+          </div>
+          <button type="button" class="action-btn danger" id="clearHistoryBtn" hidden>Borrar todo</button>
+        </div>
+
+        <div class="history-list" id="historyList"></div>
+      </section>
+
+      <!-- Section 4: Appearance -->
+      <section class="section" id="sec-appearance">
+        <h1>Apariencia</h1>
+        <p class="section-desc">Adapta el inspector flotante y las preferencias al tema de Windows.</p>
+
+        <div class="card">
+          <div class="row">
+            <div class="row-info">
+              <div class="row-title">Tema visual</div>
+              <div class="row-hint">En automático sigue el modo claro u oscuro de tu sistema.</div>
+            </div>
+            <div class="segmented" id="themeSegmented">
+              <button type="button" class="seg-btn" data-theme-val="auto">Automático</button>
+              <button type="button" class="seg-btn" data-theme-val="light">Claro</button>
+              <button type="button" class="seg-btn" data-theme-val="dark">Oscuro</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="settings.js"></script>
+</body>
+</html>
