@@ -271,11 +271,12 @@ export function preprocessForOCR(rgba, width, height, options = {}) {
         v = Math.round(((inv - 90) / (215 - 90)) * 197 + 58);
       }
     } else {
-      // Non-grid text (UI, PDF, web): pull muted/gray text (e.g. #6E6E73) strongly toward black
-      if (dist <= 16) {
+      // Non-grid text (UI, PDF, web): push background + light hover/selection tints (e.g. #CCE8FF) to white,
+      // while pulling muted/gray text (e.g. #6E6E73) strongly toward black
+      if (dist <= 38) {
         v = 255;
       } else {
-        const norm = Math.min(1, (dist - 16) / 110);
+        const norm = Math.min(1, (dist - 38) / 92);
         v = Math.round(255 * Math.pow(1 - norm, 1.55));
       }
     }
