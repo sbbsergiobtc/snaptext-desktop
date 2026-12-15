@@ -11,13 +11,15 @@
   --text-2: #6e6e73;
   --accent: #0071e3;
   --accent-hover: #0077ed;
+  --accent-gradient: linear-gradient(180deg, #0a8aff 0%, #0066d6 100%);
+  --accent-gradient-hover: linear-gradient(180deg, #1b95ff 0%, #0073ec 100%);
   --accent-soft: rgba(0, 113, 227, 0.12);
   --success: #1f8f3a;
   --danger: #d70015;
   --seg-bg: rgba(118, 118, 128, 0.12);
   --seg-active: #ffffff;
   --switch-off: rgba(120, 120, 128, 0.28);
-  --switch-on: var(--accent);
+  --switch-on: var(--accent-gradient);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -37,7 +39,7 @@
     --seg-bg: rgba(118, 118, 128, 0.25);
     --seg-active: rgba(99, 99, 102, 0.6);
     --switch-off: rgba(120, 120, 128, 0.36);
-    --switch-on: var(--accent);
+    --switch-on: var(--accent-gradient);
   }
 }
 
@@ -57,7 +59,7 @@
   --seg-bg: rgba(118, 118, 128, 0.25);
   --seg-active: rgba(99, 99, 102, 0.6);
   --switch-off: rgba(120, 120, 128, 0.36);
-  --switch-on: var(--accent);
+  --switch-on: var(--accent-gradient);
 }
 
 * {
@@ -108,7 +110,7 @@ body {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: var(--accent);
+  background: var(--accent-gradient);
   color: #ffffff;
   display: grid;
   place-items: center;
@@ -134,7 +136,7 @@ body {
   padding: 9px 12px;
   border: none;
   border-radius: 10px;
-  background: var(--accent);
+  background: var(--accent-gradient);
   color: #ffffff;
   font-family: var(--font);
   font-size: 13px;
@@ -144,7 +146,7 @@ body {
 }
 
 .sidebar-cta:hover {
-  background: var(--accent-hover);
+  background: var(--accent-gradient-hover);
 }
 
 .nav {
@@ -169,7 +171,7 @@ body {
 }
 
 .nav-item.active {
-  background: var(--accent);
+  background: var(--accent-gradient);
   color: #ffffff;
 }
 
@@ -493,8 +495,8 @@ body {
 }
 
 .mini-btn:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-gradient);
+  border-color: #0066d6;
   color: #ffffff;
 }
 

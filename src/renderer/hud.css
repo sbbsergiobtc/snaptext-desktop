@@ -12,6 +12,8 @@
   --text-3: #86868b;
   --accent: #0071e3;
   --accent-hover: #0077ed;
+  --accent-gradient: linear-gradient(180deg, #0a8aff 0%, #0066d6 100%);
+  --accent-gradient-hover: linear-gradient(180deg, #1b95ff 0%, #0073ec 100%);
   --accent-soft: rgba(0, 113, 227, 0.12);
   --success: #1f8f3a;
   --success-soft: rgba(40, 205, 65, 0.14);
@@ -121,7 +123,7 @@ html, body {
   width: 22px;
   height: 22px;
   border-radius: 6px;
-  background: var(--accent);
+  background: var(--accent-gradient);
   color: #ffffff;
   display: grid;
   place-items: center;
@@ -405,14 +407,14 @@ html, body {
 }
 
 .btn-primary {
-  background: var(--accent);
+  background: var(--accent-gradient);
   color: #ffffff;
   font-weight: 600;
   padding: 7px 16px;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--accent-hover);
+  background: var(--accent-gradient-hover);
 }
 
 .btn-primary.copied {
