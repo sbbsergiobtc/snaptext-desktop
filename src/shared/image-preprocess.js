@@ -255,18 +255,29 @@ export function preprocessForOCR(rgba, width, height, options = {}) {
   const bgLum = grid?.bgLum ?? estimateBackgroundLuminance(lum);
   const isDarkTheme = grid?.isDarkTheme ?? bgLum < 128;
 
-  // Step 1: Normalize to black-on-white grayscale
+  // Step 1: Normalize to black-on-white grayscale (background-relative so thin gray UI text stays crisp)
   const clean = new Uint8Array(width * height);
   for (let i = 0; i < lum.length; i++) {
-    let v = isDarkTheme ? 255 - lum[i] : lum[i];
-    // Push near-white background & faint gray tints cleanly toward 255, darken ink toward 0
-    if (v > 215) {
-      v = 255;
-    } else if (v < 90) {
-      v = Math.max(0, Math.round(v * 0.65));
+    const dist = isDarkTheme ? lum[i] - bgLum : bgLum - lum[i];
+    let v;
+    if (grid) {
+      // Preserve separation between faint gridlines (dist <= 100) and dark ink so Step 2 can erase gridlines cleanly
+      const inv = 255 - Math.max(0, dist);
+      if (inv > 215) {
+        v = 255;
+      } else if (inv < 90) {
+        v = Math.max(0, Math.round(inv * 0.65));
+      } else {
+        v = Math.round(((inv - 90) / (215 - 90)) * 197 + 58);
+      }
     } else {
-      // Stretch mid-tones [90..215] -> [58..255]
-      v = Math.round(((v - 90) / (215 - 90)) * 197 + 58);
+      // Non-grid text (UI, PDF, web): pull muted/gray text (e.g. #6E6E73) strongly toward black
+      if (dist <= 16) {
+        v = 255;
+      } else {
+        const norm = Math.min(1, (dist - 16) / 110);
+        v = Math.round(255 * Math.pow(1 - norm, 1.55));
+      }
     }
     clean[i] = v;
   }

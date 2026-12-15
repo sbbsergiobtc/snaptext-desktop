@@ -115,7 +115,7 @@ export async function runOcrOnPngBuffer(pngBuffer, settings = {}, tessdataDir) {
 
   const grid = tableMode === 'never' ? null : detectSpreadsheetGrid(rgba, width, height);
 
-  const scale = width < 900 ? 3 : 2;
+  const scale = !grid && height < 90 && width < 700 ? 4 : width < 900 ? 3 : 2;
   const pad = 20;
   const pre = preprocessForOCR(rgba, width, height, { scale, grid, pad });
   const prePng = rgbaToPngBuffer(pre.rgba, pre.width, pre.height);
