@@ -118,6 +118,7 @@ function applyLoginItem(enabled) {
     app.setLoginItemSettings({
       openAtLogin: Boolean(enabled),
       path: process.execPath,
+      args: ['--autostart'],
     });
   } catch {
     // ignore in unsigned dev environments if unsupported
@@ -675,8 +676,9 @@ app.whenReady().then(() => {
   // Prewarm offline OCR worker quietly in the background
   setTimeout(() => prewarmWorker(settings.ocrLanguage, tessdataPath()), 700);
 
-  // Open Settings on first launch so the user immediately sees the global hotkey and controls
-  if (firstRun) {
+  // Open main window directly on manual launch; stay silent in tray only when auto-started by Windows
+  const isAutoStart = process.argv.includes('--autostart');
+  if (!isAutoStart) {
     openSettingsWindow();
   }
 });
