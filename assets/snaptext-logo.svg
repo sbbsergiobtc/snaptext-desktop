@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="snaptext-blue-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0A8AFF"/>
+      <stop offset="100%" stop-color="#0066D6"/>
+    </linearGradient>
+  </defs>
+  <g id="layer-background-squircle" inkscape:label="Background Squircle">
+    <rect x="30" y="30" width="452" height="452" rx="108" fill="url(#snaptext-blue-grad)"/>
+  </g>
+  <g id="layer-crop-frame-outer" inkscape:label="Outer Crop Frame">
+    <path d="M158 114 V318 A36 36 0 0 0 194 354 H398" stroke="#FFFFFF" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M114 158 H158" stroke="#FFFFFF" stroke-width="36" stroke-linecap="round"/>
+    <path d="M354 354 V398" stroke="#FFFFFF" stroke-width="36" stroke-linecap="round"/>
+  </g>
+  <g id="layer-crop-frame-inner" inkscape:label="Inner Crop Bracket (90deg Ends)">
+    <path d="M196 158 H318 A36 36 0 0 1 354 194 V316" stroke="#FFFFFF" stroke-width="36" stroke-linecap="butt" stroke-linejoin="round"/>
+  </g>
+  <g id="layer-letter-T" inkscape:label="Letter T">
+    <path d="M196 196 H298 A18 18 0 0 1 298 232 H196 Z" fill="#FFFFFF"/>
+    <rect x="238" y="214" width="36" height="102" fill="#FFFFFF"/>
+  </g>
+</svg>
