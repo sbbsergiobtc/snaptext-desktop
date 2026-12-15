@@ -345,13 +345,14 @@ async function startScreenCapture() {
       height: display.bounds.height,
       frame: false,
       transparent: false,
-      resizable: false,
+      resizable: true,
       movable: false,
       minimizable: false,
       maximizable: false,
       skipTaskbar: true,
       alwaysOnTop: true,
-      fullscreenable: false,
+      fullscreenable: true,
+      fullscreen: true,
       enableLargerThanScreen: true,
       backgroundColor: '#000000',
       show: false,
@@ -375,6 +376,8 @@ async function startScreenCapture() {
         height: display.bounds.height,
         hotkey: settings.hotkey,
       });
+      overlayWindow.setBounds(display.bounds);
+      overlayWindow.setAlwaysOnTop(true, 'screen-saver');
       overlayWindow.show();
       overlayWindow.focus();
     });
@@ -503,8 +506,10 @@ function registerIpcHandlers() {
 
     const { nativeImage: fullImg, display } = capture;
     const imgSize = fullImg.getSize();
-    const scaleX = imgSize.width / Math.max(1, display.bounds.width);
-    const scaleY = imgSize.height / Math.max(1, display.bounds.height);
+    const vpW = Math.max(1, Number(rect.viewportWidth) || display.bounds.width);
+    const vpH = Math.max(1, Number(rect.viewportHeight) || display.bounds.height);
+    const scaleX = imgSize.width / vpW;
+    const scaleY = imgSize.height / vpH;
 
     const cropRect = {
       x: Math.max(0, Math.min(imgSize.width - 1, Math.round(rect.x * scaleX))),
@@ -515,8 +520,15 @@ function registerIpcHandlers() {
     cropRect.width = Math.min(cropRect.width, imgSize.width - cropRect.x);
     cropRect.height = Math.min(cropRect.height, imgSize.height - cropRect.y);
 
+    const anchorRect = {
+      x: Math.round(rect.x * (display.bounds.width / vpW)),
+      y: Math.round(rect.y * (display.bounds.height / vpH)),
+      width: Math.round(rect.width * (display.bounds.width / vpW)),
+      height: Math.round(rect.height * (display.bounds.height / vpH)),
+    };
+
     const cropped = fullImg.crop(cropRect);
-    await processPngBuffer(cropped.toPNG(), rect, display, 'Captura de pantalla');
+    await processPngBuffer(cropped.toPNG(), anchorRect, display, 'Captura de pantalla');
   });
 
   ipcMain.handle('app:copy-text', (_e, text) => {

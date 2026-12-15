@@ -303,34 +303,79 @@ export function preprocessForOCR(rgba, width, height, options = {}) {
     }
   }
 
+  // Step 2b: Trim excessive blank whitespace for non-grid crops so empty space doesn't dilute OCR DPI/PSM
+  let srcClean = clean;
+  let srcW = width;
+  let srcH = height;
+
+  if (!grid) {
+    let minX = width;
+    let minY = height;
+    let maxX = -1;
+    let maxY = -1;
+    for (let y = 0; y < height; y++) {
+      const off = y * width;
+      for (let x = 0; x < width; x++) {
+        if (clean[off + x] < 240) {
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+
+    if (maxX >= minX && maxY >= minY) {
+      const margin = 6;
+      const cx0 = Math.max(0, minX - margin);
+      const cy0 = Math.max(0, minY - margin);
+      const cx1 = Math.min(width - 1, maxX + margin);
+      const cy1 = Math.min(height - 1, maxY + margin);
+      const cw = cx1 - cx0 + 1;
+      const ch = cy1 - cy0 + 1;
+      if (cw < width || ch < height) {
+        const cropped = new Uint8Array(cw * ch);
+        for (let y = 0; y < ch; y++) {
+          const sOff = (cy0 + y) * width + cx0;
+          cropped.set(clean.subarray(sOff, sOff + cw), y * cw);
+        }
+        srcClean = cropped;
+        srcW = cw;
+        srcH = ch;
+      }
+    }
+  }
+
+  const effectiveScale = !grid && srcH < 90 && srcW < 700 ? Math.max(scale, 4) : scale;
+
   // Step 3: Bilinear upscale + white padding border (Tesseract performs significantly better with quiet margin)
-  const innerW = Math.round(width * scale);
-  const innerH = Math.round(height * scale);
+  const innerW = Math.round(srcW * effectiveScale);
+  const innerH = Math.round(srcH * effectiveScale);
   const outW = innerW + pad * 2;
   const outH = innerH + pad * 2;
   const outRgba = new Uint8ClampedArray(outW * outH * 4);
   outRgba.fill(255);
 
   for (let oy = 0; oy < innerH; oy++) {
-    const sy = oy / scale;
+    const sy = oy / effectiveScale;
     const y0 = Math.floor(sy);
-    const y1 = Math.min(height - 1, y0 + 1);
+    const y1 = Math.min(srcH - 1, y0 + 1);
     const fy = sy - y0;
 
     const dstRow = (oy + pad) * outW;
-    const srcRow0 = y0 * width;
-    const srcRow1 = y1 * width;
+    const srcRow0 = y0 * srcW;
+    const srcRow1 = y1 * srcW;
 
     for (let ox = 0; ox < innerW; ox++) {
-      const sx = ox / scale;
+      const sx = ox / effectiveScale;
       const x0 = Math.floor(sx);
-      const x1 = Math.min(width - 1, x0 + 1);
+      const x1 = Math.min(srcW - 1, x0 + 1);
       const fx = sx - x0;
 
-      const v00 = clean[srcRow0 + x0];
-      const v10 = clean[srcRow0 + x1];
-      const v01 = clean[srcRow1 + x0];
-      const v11 = clean[srcRow1 + x1];
+      const v00 = srcClean[srcRow0 + x0];
+      const v10 = srcClean[srcRow0 + x1];
+      const v01 = srcClean[srcRow1 + x0];
+      const v11 = srcClean[srcRow1 + x1];
 
       const top = v00 + (v10 - v00) * fx;
       const bot = v01 + (v11 - v01) * fx;
@@ -352,7 +397,7 @@ export function preprocessForOCR(rgba, width, height, options = {}) {
     rgba: outRgba,
     width: outW,
     height: outH,
-    scale,
+    scale: effectiveScale,
     pad,
   };
 }

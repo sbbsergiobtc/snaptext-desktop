@@ -60,7 +60,12 @@ window.addEventListener('mouseup', (e) => {
     return;
   }
 
-  window.snaptext.submitSelection(finalRect);
+  const imgRect = frozenScreen.getBoundingClientRect();
+  window.snaptext.submitSelection({
+    ...finalRect,
+    viewportWidth: imgRect.width || window.innerWidth,
+    viewportHeight: imgRect.height || window.innerHeight,
+  });
 });
 
 window.addEventListener('keydown', (e) => {
